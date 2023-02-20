@@ -1,4 +1,12 @@
+💡 OpenSuperClone requires the following packages to be installed for a successful project build:
 
+- `cmake`
+- `gcc`
+- `gettext`
+- `libconfig-dev`
+- `libgtk-3-dev`
+- `libusb-dev`
+- `pkg-config`
 
 ## Building and running locally
 
@@ -14,6 +22,7 @@ $ sudo ./Release/opensuperclone
 # Run OSCViewer
 $ ./Release/oscviewer
 ```
+
 
 ## Building and installing to /usr/
 
@@ -32,6 +41,7 @@ $ oscviewer
 # Uninstall OpenSuperClone (including the kernel driver)
 $ ./uninstall.sh
 ```
+
 
 ## Building the DEB/RPM package
 
