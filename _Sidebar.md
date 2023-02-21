@@ -1,3 +1,10 @@
-0. [[Home]]
-1. [[Installation]]
-2. [[Compiling from Source]]
+[[OpenSuperClone Wiki]]
+
+#### Get OpenSuperClone
+- [[Installation]]
+- [[Compiling from Source]]
+
+
+#### Usage
+- [[Clone Mode]]
+- [[Virtual Drive Mode]]
