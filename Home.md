@@ -1,3 +1,2 @@
-Welcome to the OpenSuperClone wiki!
-
-[[Compiling from Source]]
+1. [[Installation]]
+2. [[Compiling from Source]]
