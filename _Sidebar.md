@@ -1,4 +1,5 @@
-[[OpenSuperClone Wiki]]
+[[Home]]
+
 
 #### Get OpenSuperClone
 - [[Installation]]
