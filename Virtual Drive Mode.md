@@ -1,4 +1,6 @@
 
+<p align="center"><img src="./img/virtual_mode.gif" alt="Size Limit CLI" width="738"></p>
+
 ### Virtual Mode 1
 This mode uses all available Phases (starting with Phase 4) when reading from the source.
 
