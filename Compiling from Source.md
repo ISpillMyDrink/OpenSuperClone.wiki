@@ -11,7 +11,7 @@
 
 ## Building the DEB/RPM package
 
-The recommended way of installing OpenSuperClone is via the `DEB` or `RPM` package. When working with the latest source, it is recommended to build the package and install it that way. For convenience the `package.sh` script is provided, which will attempt to build the `DEB` and `RPM` packages to `./package`.
+The recommended way of installing OpenSuperClone is via the `DEB` or `RPM` package. When working with the latest source, it is recommended to build the package and install it that way. For convenience the `package.sh` script is provided, which will attempt to build the `DEB` and `RPM` packages and place them in `./package`.
 
 ```Bash
 # Build the OpenSuperClone package for Release
