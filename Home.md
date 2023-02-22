@@ -11,3 +11,11 @@ OpenSuperClone is an advanced disk cloning and data recovery utility based on <a
 - [[Virtual Drive Mode]]
 - [[OSCViewer]]
 - [[Relay Operation]]
+
+
+#### Contributing
+- [[Development]]
+- [[Translation]]
+
+
+This wiki will be gradually updated with the information from the HDDSuperClone documentation and eventually supersede it as the official OpenSuperClone documentation.

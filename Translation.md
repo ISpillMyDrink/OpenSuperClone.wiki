@@ -1,0 +1,1 @@
+OpenSuperClone uses <a href="https://www.gnu.org/software/gettext/">gettext</a> for localization. Template files are located in `src/opensuperclone/locale` and `src/oscviewer/locale`. For more information on how to create a translation file, refer to the <a href="https://www.gnu.org/software/gettext/manual/gettext.html#Creating">gettext documentation</a>.
