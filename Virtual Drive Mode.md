@@ -1,4 +1,3 @@
-
 <p align="center"><img src="./img/virtual_mode.gif" alt="Size Limit CLI" width="738"></p>
 
 ### Virtual Mode 1

@@ -9,7 +9,7 @@
 - `pkg-config`
 
 
-## Building the DEB/RPM package
+## Building the DEB/RPM Package
 
 The recommended way of installing OpenSuperClone is via the `DEB` or `RPM` package. When working with the latest source, it is recommended to build the package and install it that way. For convenience the `package.sh` script is provided, which will attempt to build the `DEB` and `RPM` packages and place them in `./package`.
 
@@ -19,7 +19,7 @@ $ ./package.sh
 ```
 
 
-## Building and running locally
+## Building and Running Locally
 
 For convenience, the `build.sh` script is provided, which will build OpenSuperClone for Release, and install OpenSuperClone in `./Release`. This will not attempt to install OSCDriver nor copy the OSCDriver sources to `/usr/src`, you will have to do this [manually](#OSCDriver).
 
@@ -35,7 +35,7 @@ $ ./Release/oscviewer
 ```
 
 
-## Building and installing to /usr/
+## Building and Installing to /usr/
 
 For convenience, the `install.sh` script is provided, which will build OpenSuperClone for Release, install OpenSuperClone to /usr/ and attempt to install OSCDriver via `dkms`. This way of installation is not recommended compared to installation via the `DEB` or `RPM` package, but may be easier in some situations.
 

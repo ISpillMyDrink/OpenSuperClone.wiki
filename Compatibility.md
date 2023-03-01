@@ -1,0 +1,4 @@
+From the original HDDSuperClone documentation:
+>The virtual driver seems to work well with Linux kernel 3.13 (Ubuntu 14.04) [...]. Kernel 4.18 (Ubuntu 18.04.2) seems to be unusable with the virtual driver, and just locks up no matter what. So somewhere between 3.13 and 4.18 some changes were made that do not work well with the virtual driver. The good news is that starting with kernel 5.0 (Ubuntu 18.04.3), and also 5.3 (Ubuntu 18.04.4), the virtual driver seems to work very well, even better than back at 3.13.
+
+With OpenSuperClone 2.4 support for kernel 5.15 to 5.19 has been added and some testing has been done with 5.15 where the virtual driver seems to be very stable.

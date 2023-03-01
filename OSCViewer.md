@@ -1,4 +1,4 @@
-OSCViewer is a graphical viewer for inspecting progress log files created by OpenSuperClone/HDDSuperclone and ddrescue.
+OSCViewer is a graphical viewer for inspecting progress log files created by OpenSuperClone/HDDSuperClone and ddrescue.
 
 <p align="center"><img src="./img/oscviewer.png" alt="Size Limit CLI" width="738"></p>
 
