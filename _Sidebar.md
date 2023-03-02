@@ -1,24 +1,24 @@
 [[Home]]
 
 
-#### Get OpenSuperClone
+### Get OpenSuperClone
 - [[Installation]]
 - [[Compiling from Source]]
 - [[Compatibility]]
 
 
-#### Usage
+### Usage
 - [[Basics of Operation]]
 - [[Clone Mode]]
 - [[Virtual Drive Mode]]
 - [[OSCViewer]]
 
 
-#### Advanced Usage
+### Advanced Usage
 - [[Direct Modes]]
 - [[Relay Operation]]
 
 
-#### Contributing
+### Contributing
 - [[Development]]
 - [[Translation]]
