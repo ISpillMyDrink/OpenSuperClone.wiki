@@ -10,7 +10,7 @@
 ### Usage
 - [[Basics of Operation]]
 - [[Clone Mode]]
-- [[Virtual Drive Mode]]
+- [[Virtual Disk Mode]]
 - [[OSCViewer]]
 
 

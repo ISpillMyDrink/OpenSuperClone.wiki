@@ -56,7 +56,7 @@ $ ./uninstall.sh
 
 ### OSCDriver
 
-OpenSuperClone requires a kernel module to be installed for the virtual drive functionality and direct AHCI/IDE access. When installing OpenSuperClone via the `DEB` or `RPM` package, or with the `install.sh` script and `dkms` is present, the module will be automatically built and installed. When compiling from source, you may choose to either install the module via DKMS (recommended) or build and install the module manually. Substitute x.x.x with the version number of OSCDriver.
+OpenSuperClone requires a kernel module to be installed for the virtual drive functionality. When installing OpenSuperClone via the `DEB` or `RPM` package, or with the `install.sh` script and `dkms` is present, the module will be automatically built and installed. When compiling from source, you may choose to either install the module via DKMS (recommended) or build and install the module manually. Substitute x.x.x with the version number of OSCDriver.
 
 #### Installation with DKMS
 

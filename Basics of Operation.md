@@ -1,4 +1,4 @@
-OpenSuperClone features two main operating modes: [[Clone Mode]] and the [[Virtual Drive Mode]]. In Clone Mode OpenSuperClone will act similarly to ddrescue in that it will attempt to copy the source to the destination in a multi-phase process to achieve the best possible results on damaged or unstable drives.
+OpenSuperClone features two main operating modes: [[Clone Mode]] and the [[Virtual Disk Mode]]. In Clone Mode OpenSuperClone will act similarly to ddrescue in that it will attempt to copy the source to the destination in a multi-phase process to achieve the best possible results on damaged or unstable drives.
 
 ### Recovery Phases
 
@@ -64,5 +64,5 @@ In this mode all non-finished areas of the destination will be filled with a mar
 #### Erase Destination
 In this mode the entire destination will be zero-filled.
 
-#### Virtual Driver Only
-In this mode no data is read from the source, only from the destination. This mode is intended for use with the Virtual Drive Mode after data has already been recovered.
+#### Virtual Disk Only
+In this mode no data is read from the source, only from the destination. This mode is intended for use with the Virtual Disk Mode after data has already been recovered.

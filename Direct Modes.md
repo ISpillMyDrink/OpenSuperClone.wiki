@@ -1,4 +1,4 @@
-OpenSuperClone has the ability to completely circumvent the OS by directly communicating via AHCI or IDE.
+OpenSuperClone has the ability to circumvent the OS by directly communicating via AHCI or IDE.
 
 ### Direct AHCI
 
