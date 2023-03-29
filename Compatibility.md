@@ -1,5 +1,5 @@
 ### NVMe SSDs
-NVMe SSDs will not show up in the default passthrough mode. Generic Source Device mode must be used.
+NVMe SSDs will not show up in the default passthrough mode. <a href="https://github.com/ISpillMyDrink/OpenSuperClone/wiki/Basics-of-Operation#generic-source-device">Generic Source Device Mode</a> must be used.
 
 ### Passthrough ATA Mode in Kernel >4.4
 On kernel >4.4 there is no longer any ATA return data in ATA-passthrough mode. This does not have a major effect on program operation, although certain optimizations will not happen. But this can effect how some of the scripts work in CLI mode.
