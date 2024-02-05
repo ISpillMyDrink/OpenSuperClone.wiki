@@ -3,6 +3,8 @@ When a read to the virtual drive occurs, OpenSuperClone also copies that data fr
 
 <p align="center"><img src="./img/virtual_mode.gif" alt="Size Limit CLI" width="738"></p>
 
+The Virtual Disk Mode relies on a kernel driver that needs to be installed beforehand. See [[Compiling from Source#OSCDriver]] for more information.
+
 ### Driver Modes
 
 #### Virtual Mode 1
