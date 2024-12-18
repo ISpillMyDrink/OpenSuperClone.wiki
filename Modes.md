@@ -16,7 +16,7 @@ Use ATA passthrough mode. This can have the benefit of bypassing some of the ker
 #### Direct IDE
 Use Direct IDE mode. The drive must be hidden from the OS to use this mode. The drive must be either a PATA connected drive, or the SATA controller must be configured for IDE emulation mode.
 
-#### Direct AHCI
+#### <a href="https://github.com/ISpillMyDrink/OpenSuperClone/wiki/Direct-Modes#direct-ahci">Direct AHCI</a>
 Use Direct AHCI mode. The drive must be hidden from the OS to use this mode. The drive must be SATA attached.
 
 #### Direct USB
