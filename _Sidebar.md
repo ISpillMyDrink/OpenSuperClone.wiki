@@ -9,6 +9,7 @@
 
 ### Usage
 - [[Basics of Operation]]
+- [[Modes]]
 - [[Recovery Phases]]
 - [[Clone Mode]]
 - [[Virtual Disk Mode]]
