@@ -13,16 +13,16 @@ Use SCSI passthough mode. This mode will work with USB attached drives.
 #### Passthrough ATA
 Use ATA passthrough mode. This can have the benefit of bypassing some of the kernel driver retries that may be performed in SCSI mode. While this may list USB attached drives, they cannot be cloned in this mode.
 
-#### Direct IDE
+#### <a href="https://github.com/ISpillMyDrink/OpenSuperClone/wiki/Direct-Modes#direct-ide">Direct IDE</a>
 Use Direct IDE mode. The drive must be hidden from the OS to use this mode. The drive must be either a PATA connected drive, or the SATA controller must be configured for IDE emulation mode.
 
 #### <a href="https://github.com/ISpillMyDrink/OpenSuperClone/wiki/Direct-Modes#direct-ahci">Direct AHCI</a>
 Use Direct AHCI mode. The drive must be hidden from the OS to use this mode. The drive must be SATA attached.
 
-#### Direct USB
+#### <a href="https://github.com/ISpillMyDrink/OpenSuperClone/wiki/Direct-Modes#direct-usb">Direct USB</a>
 Use Direct USB mode. This has the benefit of bypassing the OS drivers for USB attached mass storage devices, and gives the ability to reset USB devices per timeout settings. Use this mode for devices such as flash drives.
 
-#### Direct USB ATA
+#### <a href="https://github.com/ISpillMyDrink/OpenSuperClone/wiki/Direct-Modes#direct-usb-ata">Direct USB ATA</a>
 Use Direct USB ATA mode. This is the same as the regular Direct USB mode, except it performs some commands that are meant for conventional ATA drives. This mode should not be used for flash drives, as it can lock up the device, causing an error when trying to connect.
 
 #### Fill Zero
