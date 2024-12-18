@@ -9,6 +9,7 @@
 
 ### Usage
 - [[Basics of Operation]]
+- [[Recovery Phases]]
 - [[Clone Mode]]
 - [[Virtual Disk Mode]]
 - [[OSCViewer]]
