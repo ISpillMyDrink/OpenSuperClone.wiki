@@ -9,6 +9,8 @@ OpenSuperClone is an advanced disk cloning and data recovery utility based on <a
 
 ### Usage
 - [[Basics of Operation]]
+- [[Modes]]
+- [[Recovery Phases]]
 - [[Clone Mode]]
 - [[Virtual Disk Mode]]
 - [[OSCViewer]]
