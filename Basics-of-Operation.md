@@ -27,6 +27,28 @@ The left panel contains the main interface buttons for the program.
 
 <p align="center"><img src="./img/interface_locations.png" alt="Size Limit CLI" width="738"></p>
 
+The first 4 entries on the right panel contain information about the current log file, domain file, source drive, and destination drive.
+- **Project** - The current log OpenSuperClone log file.
+- **Domain** - The current domain file.
+- **Destination** - The destination drive or image file to write to.
+- **Source** - The source drive to read from.
+
+<p align="center"><img src="./img/interface_status.png" alt="Size Limit CLI" width="738"></p>
+
+The 4 rows below that contain information about the current status of the clone.
+- **Total LBA** - The total number of LBAs on the source drive.
+- **LBA to Read** - The amount of LBAs left to read.
+- **Domain Size** - The amount of LBAs in the domain.
+- **Current Position** - The current LBA being read.
+- **Current Status** - The current phase of the clone.
+- **Clone/Driver Mode** - The current mode of operation.
+- **Run Time** - The amount of time the clone has been running.
+- **Remaining Time** - The estimated time remaining for the clone to complete.
+- **Current/Recent/Longest** - The current, recent, and longest time taken to read a chunk.
+- **Current Rate** - The current read rate.
+- **Recent Rate** - The read rate over the last 5 minutes.
+- **Total Rate** - The average read rate over the entire clone.
+
 ### Menu Options
 - **File->Open Project** - Open an OpenSuperClone log file.
 - **File->New Project** - Create a new OpenSuperClone log file.
@@ -35,3 +57,9 @@ The left panel contains the main interface buttons for the program.
 - **File->Save Project As** - Save the current state of the log file in a new location.
 - **File->Export ddrescue Log (Map) File** - Export the current state of the log file to a ddrescue log file.
 - **File->Add to Domain from DMDE bytes file** - Add a DMDE chunklist or filelist (in bytes) to the currently loaded domain.
+- **File->Load Domain File** - Load a domain file.
+- **File->New Domain File** - Create a new domain file.
+- **File->Clear Domain** - Clear the current domain.
+- **File->Save Domain File** - Save the current state of the domain file.
+- **File->Save Domain File As** - Save the current state of the domain file in a new location.
+- **File->Quit** - Quit the program.
