@@ -19,6 +19,7 @@
 ### Advanced Usage
 - [[Direct Modes]]
 - [[Relay Operation]]
+- [[Command Line Interface]]
 
 
 ### Contributing
