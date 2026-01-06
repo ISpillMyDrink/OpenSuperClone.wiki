@@ -1,5 +1,5 @@
 In Virtual Disk Mode, OpenSuperClone will present the device under recovery as a virtual block device to the operating system.
-When a read to the virtual drive occurs, OpenSuperClone also copies that data from the source to the destination drive. Any further reads of that same data will be done from the destination image. This greatly reduces the wear of the source drive and allows for targeting specific data through the use of third party recovery software like DMDE, R-Studio, or UFS Explorer to name a few.
+When a read to the virtual drive occurs, OpenSuperClone also copies that data from the source to the destination drive. Any further reads of that same data will be done from the destination image. This greatly reduces the wear of the source drive and allows for targeting specific data through the use of third party recovery software like [DMDE](https://dmde.com/), [R-Studio](https://www.r-studio.com/), or [UFS Explorer](https://www.ufsexplorer.com/) to name a few.
 
 <p align="center"><img src="./img/virtual_mode.gif" alt="Size Limit CLI" width="738"></p>
 
