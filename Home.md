@@ -20,6 +20,7 @@ OpenSuperClone is an advanced disk cloning and data recovery utility based on <a
 - [[Direct Modes]]
 - [[Relay Operation]]
 - [[Command Line Interface]]
+- [[Script Reference]]
 
 
 ### Contributing
