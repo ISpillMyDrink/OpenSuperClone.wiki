@@ -202,7 +202,7 @@ decimal
 
 This turns off the `hex` command and puts the default number processing back to decimal. It does not force numbers to be processed as decimal, if they are proceeded by `0x` they are still processed as hex.
 
-#### `setbuffer` / `endbuffer`
+#### `setbuffer`
 
 Manually set the buffer contents. The buffer contains the data that is either sent to or received from the drive. The format is `setbuffer offset`, where offset is a number (can be a variable) that is the location in the buffer to start. The lines following the `setbuffer` command are the actual data, to be ended by the `endbuffer` command. The data must be in the format of byte- space-byte-space-byte, and the data is always processed as hex. There is no set number of bytes per row, the next row will just pick up where the last row left off. A row can start with an additional offset (which will be an additional offset to the supplied buffer offset). To use the additional offset start the line with a hex number followed by a colon.
 
@@ -216,6 +216,10 @@ setbuffer 0x80
   80: 20 21 23 24 25 26 27 28 29 2a 2b 2c 2d 2e 2f
 endbuffer
 ```
+
+#### `endbuffer`
+
+Required for ending the `setbuffer` command.
 
 #### `printbuffer`
 
@@ -413,7 +417,7 @@ echo "Time elapsed: " $elapsed_time
 
 Only for passthrough, has no effect with direct IO. Closes and reopens the current disk. This seems to perform a soft reset on the drive, which can be helpful in certain cases where it may not respond properly after performing certain commands.
 
-#### `if` / `endif`
+#### `if`
 
 Conditional if statement. The format is `if value1 condition value2`, where `value1` and `value2` are number or string variables and condition is the comparison to be made. The values can be actual numbers (or strings) or variables. If using an actual string (word), do not use quotes, and there cannot be spaces in the string. To compare strings with spaces in them you must set and compare string variables. Complex statements are not allowed (more than one condition). Math is also not allowed within the statement. Multiple `if` statements can be nested. Each `if` statement must be ended with the `endif` command. Everything in between the `if` and `endif` is executed if the condition is true.
 
@@ -440,6 +444,10 @@ if $a > 1
   endif
 endif
 ```
+
+#### `endif`
+
+Marks the end of an `if` statement.
 
 #### `else`
 
@@ -469,7 +477,7 @@ else
 endif
 ```
 
-#### `subroutine` / `endsubroutine`
+#### `subroutine`
 
 Marks the start of a subroutine. The format is `subroutine name`, where name is the name of the subroutine. The subroutine must be ended with the `endsubroutine` command.
 
@@ -481,6 +489,10 @@ subroutine show_sense_buffer
   endif
 endsubroutine
 ```
+
+#### `endsubroutine`
+
+Marks the end of a subroutine.
 
 #### `gosub`
 
@@ -505,7 +517,7 @@ subroutine do_something
 endsubroutine
 ```
 
-#### `while` / `done`
+#### `while`
 
 Conditional loop. The format is the same as the `if` command. The `while` command must be ended with the `done` command. If the `while` condition is true then the code between the `while` and `done` commands is executed. When the `done` command is reached, the `while` condition is checked again to see if it is true or false. When the condition is false the code continues on after the `done` command, otherwise it loops back to the beginning of the `while` command.
 
@@ -517,6 +529,10 @@ while $count <= 10
   seti $count = $count + 1
 done
 ```
+
+#### `done`
+
+Marks the end of the `while` command.
 
 #### `break`
 
@@ -535,11 +551,15 @@ while 1 = 1
 done
 ```
 
-#### `setscratchpad` / `endscratchpad`
+#### `setscratchpad`
 
 Manually set the scratchpad contents. The format and use is the same as the `setbuffer` command. The scratchpad is a second buffer that you can use. The difference between the buffer and scratchpad is that the scratchpad is not used for direct disk command data transfers. It is just for storing and manipulating any data you wish. The lines following the `setscratchpad` command are the actual data, to be ended by the `endscratchpad` command.
 
 💡 There is one important difference from the `setbuffer` command. The `setscratchpad` command will allow for values greater than 255. When this happens, it sets a quad word in the scratchpad, instead of just one byte. This is in place to make it easier to write variable values to a file. So be careful with this!
+
+#### `endscratchpad`
+
+Required for ending the `setscratchpad` command.
 
 #### `printscratchpad`
 
