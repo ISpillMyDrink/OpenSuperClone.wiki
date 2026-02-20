@@ -20,6 +20,7 @@
 - [[Direct Modes]]
 - [[Relay Operation]]
 - [[Command Line Interface]]
+- [[Script Reference]]
 
 
 ### Contributing
