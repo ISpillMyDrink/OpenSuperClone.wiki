@@ -1,3 +1,7 @@
+_A language support extension for Visual Studio Code can be found at <a href="https://github.com/ISpillMyDrink/oscscript-vscode">OSCScript Language Support</a>._
+
+
+
 💡 All commands, operators, operands, and variables in the script must be separated by a space.
 
 ```Bash
