@@ -176,9 +176,7 @@ sets $string = buffer 54 40
 
 #### `exit`
 
-The script will terminate with an exit code. The format is `exit number`, where number is a
-value from 0-255. Note that the program already uses some of the lower numbers for program
-error codes, so it is advised you use numbers 16-255.
+The script will terminate with an exit code. The format is `exit number`, where number is a value from 0-255. Note that the program already uses some of the lower numbers for program error codes, so it is advised you use numbers 16-255.
 
 #### `end`
 
@@ -186,11 +184,7 @@ The script will terminate with a normal exit code of 0.
 
 #### `hex`
 
-This forces many commands to default to processing numbers as hex instead of decimal. It will
-affect the output of the `echo` command and also the `sets` command. Be very careful using the
-`hex` command, as it can cause undesired results if left turned on. It is recommended to only use
-it before a command such as `echo` to get the desired results from the command, and then use
-the `decimal` command to turn it back off.
+This forces many commands to default to processing numbers as hex instead of decimal. It will affect the output of the `echo` command and also the `sets` command. Be very careful using the `hex` command, as it can cause undesired results if left turned on. It is recommended to only use it before a command such as `echo` to get the desired results from the command, and then use the `decimal` command to turn it back off.
 
 ```Bash
 seti $number = 0x7f
@@ -202,20 +196,11 @@ decimal
 
 #### `decimal`
 
-This turns off the `hex` command and puts the default number processing back to decimal. It
-does not force numbers to be processed as decimal, if they are proceeded by `0x` they are still
-processed as hex.
+This turns off the `hex` command and puts the default number processing back to decimal. It does not force numbers to be processed as decimal, if they are proceeded by `0x` they are still processed as hex.
 
 #### `setbuffer` / `endbuffer`
 
-Manually set the buffer contents. The buffer contains the data that is either sent to or received
-from the drive. The format is `setbuffer offset`, where offset is a number (can be a variable)
-that is the location in the buffer to start. The lines following the `setbuffer` command are the
-actual data, to be ended by the `endbuffer` command. The data must be in the format of byte-
-space-byte-space-byte, and the data is always processed as hex. There is no set number of bytes
-per row, the next row will just pick up where the last row left off. A row can start with an
-additional offset (which will be an additional offset to the supplied buffer offset). To use the
-additional offset start the line with a hex number followed by a colon.
+Manually set the buffer contents. The buffer contains the data that is either sent to or received from the drive. The format is `setbuffer offset`, where offset is a number (can be a variable) that is the location in the buffer to start. The lines following the `setbuffer` command are the actual data, to be ended by the `endbuffer` command. The data must be in the format of byte- space-byte-space-byte, and the data is always processed as hex. There is no set number of bytes per row, the next row will just pick up where the last row left off. A row can start with an additional offset (which will be an additional offset to the supplied buffer offset). To use the additional offset start the line with a hex number followed by a colon.
 
 ```Bash
 # Start setting the buffer at offset 128 (0x80)
@@ -230,9 +215,7 @@ endbuffer
 
 #### `printbuffer`
 
-Prints the buffer to the screen. The format is `printbuffer offset size`, where offset is the
-starting buffer offset, and size is the number of bytes to be printed. You cannot print past the end
-of the current buffer size.
+Prints the buffer to the screen. The format is `printbuffer offset size`, where offset is the starting buffer offset, and size is the number of bytes to be printed. You cannot print past the end of the current buffer size.
 
 ```Bash
 # Show the first 256 bytes of the buffer
@@ -241,11 +224,7 @@ printbuffer 0 256
 
 #### `stringtobuffer`
 
-Puts a string into the buffer contents. The format is `stringtobuffer offset size $string`,
-where offset is the buffer offset, size is the maximum copy size, and `$string` is the string variable
-name. If size is greater than the length of the string then the whole string will be copied into the
-buffer, and the copy will stop at the end of the string. If size is smaller than the length of the
-string then it will only copy up to the size limit and the rest of the string is ignored.
+Puts a string into the buffer contents. The format is `stringtobuffer offset size $string`, where offset is the buffer offset, size is the maximum copy size, and `$string` is the string variable name. If size is greater than the length of the string then the whole string will be copied into the buffer, and the copy will stop at the end of the string. If size is smaller than the length of the string then it will only copy up to the size limit and the rest of the string is ignored.
 
 ```Bash
 sets $string = "This is a string"
@@ -296,12 +275,7 @@ readbuffer image.bin 0 512 512
 
 #### `direction`
 
-Set the direction of the data transfer to either `none`, `to`, `from`, or `tofrom`. This is often
-required for proper processing of both SCSI and ATA passthrough commands by the Linux
-kernel. The proper direction needed for a command can be found in the SCSI or ATA
-documentation respectively. Note that for ATA commands this is set by the `setreadpio`,
-`setreaddma`, `setwritepio`, and `setwritedma` commands respectively, so you do not
-need to set it directly. You do need to set it with SCSI commands.
+Set the direction of the data transfer to either `none`, `to`, `from`, or `tofrom`. This is often required for proper processing of both SCSI and ATA passthrough commands by the Linux kernel. The proper direction needed for a command can be found in the SCSI or ATA documentation respectively. Note that for ATA commands this is set by the `setreadpio`, `setreaddma`, `setwritepio`, and `setwritedma` commands respectively, so you do not need to set it directly. You do need to set it with SCSI commands.
 
 ```Bash
 # Set the direction to read data from the drive
@@ -334,7 +308,7 @@ scsi16cmd 0x94 0x10 0 0 0 0 0 0 0 0 0 0 0 0x12 0 0
 
 #### `printsensebuffer`
 
-Prints the SCSI return sense buffer to the screen. The format is `PRINTSENSEBUFFER offset size`, where offset is the sense buffer offset, and size is the number of bytes to be printed. The maximum sense buffer size is 256.
+Prints the SCSI return sense buffer to the screen. The format is `printsensebuffer offset size`, where offset is the sense buffer offset, and size is the number of bytes to be printed. The maximum sense buffer size is 256.
 
 ```Bash
 # Display the contents of the sense buffer that was returned, if any
@@ -343,18 +317,11 @@ printsensebuffer 0 $io_sb_len_wr
 
 #### `setreadpio`
 
-Prepare for PIO read. Required before performing this type of ATA command. If the buffer size
-is set to zero prior to this command, then it will setup for a non-data command. If you wish to
-perform a non-data command you should set the buffer size to zero before performing this
-command.
+Prepare for PIO read. Required before performing this type of ATA command. If the buffer size is set to zero prior to this command, then it will setup for a non-data command. If you wish to perform a non-data command you should set the buffer size to zero before performing this command.
 
 #### `setwritepio`
 
-Prepare for PIO write. Required before performing this type of ATA command. If the buffer size
-is set to zero prior to this command, then it will setup for a non-data command. If you wish to
-perform a non-data command you should set the buffer size to zero before performing this
-command. The non-data command is the same as when performing a non-data `setreadpio`
-command.
+Prepare for PIO write. Required before performing this type of ATA command. If the buffer size is set to zero prior to this command, then it will setup for a non-data command. If you wish to perform a non-data command you should set the buffer size to zero before performing this command. The non-data command is the same as when performing a non-data `setreadpio` command.
 
 #### `setreaddma`
 
@@ -367,10 +334,7 @@ Prepare for DMA write. Required before performing this type of ATA command.
 
 #### `ata28cmd`
 
-ATA 28 bit command. The format is `ata28cmd b0 b1 b2 b3 b4 b5 b6`, where `b0`-`b6` are the
-actual bytes of the command according to ATA documentation. Note that the device bit of the
-device field will be set for you according to the device being accessed, in either passthrough or
-direct IO modes.
+ATA 28 bit command. The format is `ata28cmd b0 b1 b2 b3 b4 b5 b6`, where `b0`-`b6` are the actual bytes of the command according to ATA documentation. Note that the device bit of the device field will be set for you according to the device being accessed, in either passthrough or direct IO modes.
 `b0` = features
 `b1` = count
 `b2` = lba low
@@ -391,11 +355,7 @@ printbuffer 0 512
 
 #### `ata48cmd`
 
-ATA 48 bit command. The format is `ata48cmd w0 w1 w2 w3 w4 b5 b6`, where `w0`-`w4` are the actual words of the command according to ATA documentation, and `b5`-`b6` are the device and commands bytes. The words are in standard format and not flipped (not little endian), meaning
-that `0x0001` has a value of `1`. Note that the device bit of the device field will be set for you
-according to the device being accessed, in either passthrough or direct IO modes, so it does not
-matter what value you give that bit. Also remember that the LBA order is reversed from the 28
-bit command.
+ATA 48 bit command. The format is `ata48cmd w0 w1 w2 w3 w4 b5 b6`, where `w0`-`w4` are the actual words of the command according to ATA documentation, and `b5`-`b6` are the device and commands bytes. The words are in standard format and not flipped (not little endian), meaning that `0x0001` has a value of `1`. Note that the device bit of the device field will be set for you according to the device being accessed, in either passthrough or direct IO modes, so it does not matter what value you give that bit. Also remember that the LBA order is reversed from the 28 bit command.
 `w0` = features
 `w1` = count
 `w2` = lba high
@@ -416,8 +376,7 @@ printbuffer 0 512
 
 #### `writelog`
 
-Write a string variable to a text file as a line. This will append the string to the end of the existing
-file. The format is `writelog filename string`, where filename is the name of the file to be written to, and string is the variable to be written. If the file does not exist it will be created.
+Write a string variable to a text file as a line. This will append the string to the end of the existing file. The format is `writelog filename string`, where filename is the name of the file to be written to, and string is the variable to be written. If the file does not exist it will be created.
 
 ```Bash
 sets $line1 = "This is the first line"
@@ -428,8 +387,7 @@ writelog logfile.txt $line2
 
 #### `gettime`
 
-This gets the current time and date and sets two variables. Number variable `$time` will have the
-time in microseconds since the Epoch (1970-01-01 00:00:00 +0000 (UTC)). String variable `$date` will contain the current date and time.
+This gets the current time and date and sets two variables. Number variable `$time` will have the time in microseconds since the Epoch (1970-01-01 00:00:00 +0000 (UTC)). String variable `$date` will contain the current date and time.
 
 ```Bash
 # Display the time since Epoch and the current date
@@ -453,7 +411,7 @@ Only for passthrough, has no effect with direct IO. Closes and reopens the curre
 
 #### `if` / `endif`
 
-Conditional if statement. The format is `if value1 condition value2`, where `value1` and `value2` are number or string variables and condition is the comparison to be made. The values can be actual numbers (or strings) or variables. If using an actual string (word), do not use quotes, and there cannot be spaces in the string. To compare strings with spaces in them you must set and compare string variables. Complex statements are not allowed (more than one condition). Math is also not allowed within the statement. Multiple IF statements can be nested. Each `if` statement must be ended with the `endif` command. Everything in between the `if` and `endif` is executed if the condition is true.
+Conditional if statement. The format is `if value1 condition value2`, where `value1` and `value2` are number or string variables and condition is the comparison to be made. The values can be actual numbers (or strings) or variables. If using an actual string (word), do not use quotes, and there cannot be spaces in the string. To compare strings with spaces in them you must set and compare string variables. Complex statements are not allowed (more than one condition). Math is also not allowed within the statement. Multiple `if` statements can be nested. Each `if` statement must be ended with the `endif` command. Everything in between the `if` and `endif` is executed if the condition is true.
 
 Available conditions are:
 `<`   Less than
@@ -493,8 +451,7 @@ endif
 
 #### `elseif`
 
-Conditional statement to be processed when the `if` or preceding `elseif` statements are false.
-The format is the same as the `if` statement.
+Conditional statement to be processed when the `if` or preceding `elseif` statements are false. The format is the same as the `if` statement.
 
 ```Bash
 if $a > 10
@@ -523,9 +480,7 @@ endsubroutine
 
 #### `gosub`
 
-Calls a subroutine. The format is `gosub name`, where name is the name of the subroutine.
-When the subroutine ends by either the `endsubroutine` or `returnsub` command,
-program execution will resume on the line following the `gosub` command.
+Calls a subroutine. The format is `gosub name`, where name is the name of the subroutine. When the subroutine ends by either the `endsubroutine` or `returnsub` command, program execution will resume on the line following the `gosub` command.
 
 ```Bash
 ata28cmd 0 0 0 0 0 0xa0 0xec
@@ -535,8 +490,7 @@ printbuffer 0 512
 
 #### `returnsub`
 
-Returns from the current subroutine. This is meant to be used with conditional statements, to be
-able to exit the subroutine before reaching the `endsubroutine` command.
+Returns from the current subroutine. This is meant to be used with conditional statements, to be able to exit the subroutine before reaching the `endsubroutine` command.
 
 ```Bash
 subroutine do_something
@@ -585,13 +539,11 @@ Manually set the scratchpad contents. The format and use is the same as the `set
 
 #### `printscratchpad`
 
-Print the scratchpad to the screen. The format and use is the same as the `printbuffer`
-command.
+Print the scratchpad to the screen. The format and use is the same as the `printbuffer` command.
 
 #### `stringtoscratchpad`
 
-Puts a string into the scratchpad contents. The format and use is the same as the
-`stringtobuffer` command.
+Puts a string into the scratchpad contents. The format and use is the same as the `stringtobuffer` command.
 
 #### `clearscratchpad`
 
@@ -603,13 +555,11 @@ Sets a new scratchpad size. The format and use is the same as the `buffersize` c
 
 #### `writescratchpad`
 
-Write the scratchpad to a file. The format is and use is the same as the `writebuffer`
-command.
+Write the scratchpad to a file. The format and use is the same as the `writebuffer` command.
 
 #### `readscratchpad`
 
-Read a part of a file to the scratchpad. The format and use is the same as the `readbuffer`
-command.
+Read a part of a file to the scratchpad. The format and use is the same as the `readbuffer` command.
 
 #### `copyscratchpadtobuffer`
 
@@ -622,8 +572,7 @@ copyscratchpadtobuffer 0 0 512
 
 #### `copybuffertoscratchpad`
 
-Copies a part of the buffer to the scratchpad. The format is `copybuffertoscratchpad bufferoffset scratchoffset size`, where bufferoffset is the starting offset of the buffer,
-scratchoffset is the starting offset of the scratchpad, and size is the number of bytes to copy.
+Copies a part of the buffer to the scratchpad. The format is `copybuffertoscratchpad bufferoffset scratchoffset size`, where bufferoffset is the starting offset of the buffer, scratchoffset is the starting offset of the scratchpad, and size is the number of bytes to copy.
 
 ```Bash
 # Copy 512 bytes from the buffer to the scratchpad
@@ -741,8 +690,7 @@ This performs a soft reset of the device. Note that this will reset both devices
 
 #### `usleep`
 
-Sleep for x amount of microseconds. The format is `usleep microseconds`. This is a way to
-make the program sleep without using CPU, perhaps waiting for a drive to become ready.
+Sleep for x amount of microseconds. The format is `usleep microseconds`. This is a way to make the program sleep without using CPU, perhaps waiting for a drive to become ready.
 
 ```Bash
 echo "Sleeping for 5 seconds"
@@ -772,9 +720,7 @@ Loads a different script into memory. The format is `loadscript script`, where s
 
 #### `previousscript`
 
-Loads the previous script into memory, if there was one. This is designed for a menu driven
-system. When returning to the previous script, the previous script will start from the beginning.
-All current varaibles will be passed on to the previous script.
+Loads the previous script into memory, if there was one. This is designed for a menu driven system. When returning to the previous script, the previous script will start from the beginning. All current varaibles will be passed on to the previous script.
 
 #### `include`
 
