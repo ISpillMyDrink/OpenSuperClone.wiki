@@ -22,6 +22,8 @@ Third party recovery software that complements OpenSuperClone includes [DMDE](ht
 
 <p align="center"><img src="./img/virtual_mode.gif" alt="Size Limit CLI" width="738"></p>
 
+The Virtual Disk Mode relies on a kernel driver that needs to be installed beforehand. See [[Compiling from Source#OSCDriver]] for more information.
+
 
 ### Why buffer recovery through the virtual disk
 
@@ -47,8 +49,6 @@ Buffering this way is generally useful because it:
 - makes it easier to stop the filesystem tool while retaining recovered data already written to the destination.
 
 It is not automatically better for every task. A complete sequential clone may be simpler and faster when the source is stable. A third-party tool can still request large or sequential ranges, causing new reads from the failing source. Buffering reduces unnecessary repeat reads; it does not make source reads harmless or guarantee that a tool will behave read-only.
-
-The Virtual Disk Mode relies on a kernel driver that needs to be installed beforehand. See [[Compiling from Source#OSCDriver]] for more information.
 
 ### Driver Modes
 
