@@ -1,4 +1,25 @@
-OpenSuperClone features two main operating modes: [[Clone Mode]] and the [[Virtual Disk Mode]]. In Clone Mode OpenSuperClone will act similarly to ddrescue in that it will attempt to copy the source to the destination in a multi-phase process to achieve the best possible results on damaged or unstable drives. By default OpenSuperClone starts in Clone mode.
+OpenSuperClone features two main operating modes: [[Clone Mode]] and the [[Virtual Disk Mode]]. In Clone Mode OpenSuperClone will act similar to ddrescue in that it will attempt to copy the source to the destination in a multi-phase process to achieve the best possible results on damaged or unstable drives. By default OpenSuperClone starts in Clone mode. The correct operating mode, and choosing one of the correct [[Modes]] for drive connectivity highly depends on the recovery scenario.
+
+```mermaid
+flowchart TD
+	Start[Identify patient source and goal] --> Interface{What physical interface reaches the source?}
+	Interface -->|Native SATA in AHCI mode| AHCI[Direct AHCI<br/>hide patient port from OS]
+	Interface -->|Native PATA or SATA in IDE mode| IDE[Direct IDE<br/>hide patient device from OS]
+	Interface -->|USB mass-storage| DUSB[Direct USB<br/>preferred USB direct path]
+	Interface -->|USB ATA bridge or conventional ATA drive| DUSBATA[Direct USB ATA<br/>never use for flash media]
+	Interface -->|OS-visible block device| AUTO[Passthrough Auto-Detect]
+	Interface -->|No usable direct or passthrough path| GDevice[Generic Source Device<br/>last-resort block-device path]
+	AHCI --> Purpose{Need filesystem-aware tool?}
+	IDE --> Purpose
+	DUSB --> Purpose
+	DUSBATA --> Purpose
+	AUTO --> Purpose
+	GDevice --> Purpose
+	Purpose -->|No, clone or image source| Clone[Normal recovery run]
+	Purpose -->|Yes, expose a controlled block device| Virtual[Virtual Disk Mode<br/>driver plus destination image]
+	Clone --> End[Save mapfile and validate destination]
+	Virtual --> End
+```
 
 ### Getting Started
 To begin any recovery a new project file (logfile) needs to be created. To do so select the _File_ menu and _New Project_ and store the project file in a secure location. To begin a simple clone in <a href="https://github.com/ISpillMyDrink/OpenSuperClone/wiki/Modes#passthrough-auto-detect">Passthrough Mode</a> (selected by default) select _Drives_ and _Choose Source Drive_ and select the drive you want to recover data from. Now select _Drives_ and _Choose Destination_ to select the image file or drive you want to clone to making sure to select the appropriate drive. To run a clone with base settings select _Connect_ followed by _Start_ to begin the clone.
