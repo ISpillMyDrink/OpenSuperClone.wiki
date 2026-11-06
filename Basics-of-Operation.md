@@ -66,3 +66,27 @@ The 4 rows below that contain information about the current status of the clone.
 - **File->Save Domain File** - Save the current state of the domain file.
 - **File->Save Domain File As** - Save the current state of the domain file in a new location.
 - **File->Quit** - Quit the program.
+
+### Identify View
+
+<p align="center"><img src="./img/identify_view.png" alt="OpenSuperClone drive identity window"></p>
+
+The Identify view displays the device information returned by an identify command, such as the model, serial number, capacity, supported features, and reported sector sizes. Use these details to compare the connected source with the device identity recorded before recovery.
+
+### SMART View
+
+<p align="center"><img src="./img/smart_view.png" alt="OpenSuperClone SMART data window"></p>
+
+The SMART view displays the health and device statistics returned by the source drive. Use it to record the drive's reported condition and supporting attributes before or during recovery. SMART data is informational and does not prove that a drive is safe to read or that all data is recoverable.
+
+### Analysis View
+
+<p align="center"><img src="./img/analysis_view.png" alt="OpenSuperClone analysis result window"></p>
+
+The Analysis view displays the results of the Analyze or Extended Analyze operation. It helps show how read performance varies across source-drive zones and can provide clues about weak or unstable heads. Treat the results as diagnostic observations rather than a definitive physical diagnosis.
+
+### Clone Speed Graph View
+
+<p align="center"><img src="./img/speed_graph.png" alt="OpenSuperClone analysis result window"></p>
+
+The Clone Speed Graph view shows transfer speed over the course of a recovery. Changes in speed can be compared with the current phase, position, read times, retries, and device resets to help identify slow or unstable areas. A high transfer rate alone does not indicate that the important data has been recovered.
