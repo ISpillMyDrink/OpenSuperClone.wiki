@@ -30,16 +30,16 @@ Use SCSI passthrough mode. This mode will work with USB attached drives.
 #### Passthrough ATA
 Use ATA passthrough mode. This can have the benefit of bypassing some of the kernel driver retries that may be performed in SCSI mode. While this may list USB attached drives, they cannot be cloned in this mode.
 
-#### [[Direct Modes#Direct IDE|Direct IDE]]
+#### [[Direct Modes#Direct IDE]]
 Use Direct IDE mode. The drive must be hidden from the OS to use this mode. The drive must be either a PATA connected drive, or the SATA controller must be configured for IDE emulation mode.
 
-#### [[Direct Modes#Direct AHCI|Direct AHCI]]
+#### [[Direct Modes#Direct AHCI]]
 Use Direct AHCI mode. The drive must be hidden from the OS to use this mode. The drive must be SATA attached.
 
-#### [[Direct Modes#Direct USB|Direct USB]]
+#### [[Direct Modes#Direct USB]]
 Use Direct USB mode. This has the benefit of bypassing the OS drivers for USB attached mass storage devices, and gives the ability to reset USB devices per timeout settings. Use this mode for devices such as flash drives.
 
-#### [[Direct Modes#Direct USB ATA|Direct USB ATA]]
+#### [[Direct Modes#Direct USB ATA]]
 Use Direct USB ATA mode. This is the same as the regular Direct USB mode, except it performs some commands that are meant for conventional ATA drives. This mode should not be used for flash drives, as it can lock up the device, causing an error when trying to connect.
 
 #### Fill Zero
