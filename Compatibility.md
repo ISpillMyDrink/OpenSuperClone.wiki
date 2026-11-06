@@ -1,7 +1,7 @@
 # Compatibility
 
 ### NVMe SSDs
-NVMe SSDs may not appear in the default passthrough mode. [[Modes#Generic Source Device|Generic Source Device Mode]] may be required, depending on the host and OpenSuperClone build.
+NVMe SSDs may not appear in the default passthrough mode. [[Modes#Generic Source Device]] may be required, depending on the host and OpenSuperClone build.
 
 ### Passthrough ATA Mode in Kernel >4.4
 On kernels newer than 4.4, there may be no ATA return data in ATA-passthrough mode. This does not have a major effect on program operation, although certain optimizations may not happen. This can affect how some scripts work in CLI mode.
