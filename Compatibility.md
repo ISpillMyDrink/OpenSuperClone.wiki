@@ -1,14 +1,16 @@
+# Compatibility
+
 ### NVMe SSDs
-NVMe SSDs will not show up in the default passthrough mode. <a href="https://github.com/ISpillMyDrink/OpenSuperClone/wiki/Basics-of-Operation#generic-source-device">Generic Source Device Mode</a> must be used.
+NVMe SSDs may not appear in the default passthrough mode. [[Modes#Generic Source Device|Generic Source Device Mode]] may be required, depending on the host and OpenSuperClone build.
 
 ### Passthrough ATA Mode in Kernel >4.4
-On kernel >4.4 there is no longer any ATA return data in ATA-passthrough mode. This does not have a major effect on program operation, although certain optimizations will not happen. But this can effect how some of the scripts work in CLI mode.
+On kernels newer than 4.4, there may be no ATA return data in ATA-passthrough mode. This does not have a major effect on program operation, although certain optimizations may not happen. This can affect how some scripts work in CLI mode.
 
 ### OSCDriver
-The virtual driver seems to work well with Linux kernel 3.13. Kernel 4.18 seems to be unusable with the virtual driver, and just locks up no matter what. So somewhere between 3.13 and 4.18 some changes were made that do not work well with the virtual driver. Starting with kernel 5.0, and also 5.3, the virtual driver seems to work very well, even better than back at 3.13.
+These are historical observations from specific test environments, not a supported kernel matrix. The virtual driver was reported to work well with Linux kernel 3.13, while kernel 4.18 was reported to lock up in the tested environment. Kernels 5.0 and 5.3 were reported to work well in those tests. Results can vary with the hardware, kernel configuration, OSCDriver revision, OpenSuperClone build, and firmware. Test the exact combination on a disposable device before attempting valuable recovery work.
 
-### Host Setup
-Use the following as a deliberate compatibility baseline for an older direct-I/O recovery board. These settings reduce hardware mediation between OpenSuperClone, the SATA controller, the kernel, and DMA, but they are not a universal recipe. Change one setting at a time and verify the result on the exact board, kernel, and OpenSuperClone build.
+### UEFI / BIOS Settings
+The following settings are hardware-specific troubleshooting options for Direct I/O. They are not a universal recipe or a tested support baseline for every host. Change one setting at a time and verify the result on the exact board, kernel, and OpenSuperClone build.
 
 Firmware setting | Why it can be sensible | Caution
 -- | -- | --
@@ -19,7 +21,7 @@ SATA controller in AHCI mode | Required for the Direct AHCI path and the control
 SATA hot swap/hot plug enabled on used ports | Makes link removal/reappearance and controlled power cycling more predictable on boards that gate hot-plug behavior in firmware. | It does not make live cable insertion safe and is not needed for every controller. Follow the board manual.
 Above 4G decoding disabled | Can avoid PCI MMIO address-placement or legacy direct-access problems on older boards and software that expects controller resources below 4 GB. | Modern PCIe devices may need it; disabling it can prevent devices from enumerating. Treat this as a compatibility test, not a general performance setting.
 
-
+### Linux Kernel Parameters
 <p><code>iomem=relaxed</code> and <code>iommu=off</code> are kernel boot parameters, not BIOS settings. They belong in the Linux boot configuration only after the hardware has been tested with the default kernel policy.</p>
 <ul>
 <li><code>iomem=relaxed</code> relaxes Linux's strict handling of some I/O memory resource access. A low-level storage tool or driver may need this to map or inspect controller MMIO registers directly. It weakens protection against unsafe userspace/kernel access, so use it only on a dedicated recovery host and verify the driver actually requires it.</li>

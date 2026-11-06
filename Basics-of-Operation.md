@@ -1,60 +1,42 @@
-OpenSuperClone features two main operating modes: [[Clone Mode]] and the [[Virtual Disk Mode]]. In Clone Mode OpenSuperClone will act similar to ddrescue in that it will attempt to copy the source to the destination in a multi-phase process to achieve the best possible results on damaged or unstable drives. By default OpenSuperClone starts in Clone mode. The correct operating mode, and choosing one of the correct [[Modes]] for drive connectivity highly depends on the recovery scenario.
+# Basics of Operation
 
-```mermaid
-flowchart TD
-	Start[Identify patient source and goal] --> Interface{What physical interface reaches the source?}
-	Interface -->|Native SATA in AHCI mode| AHCI[Direct AHCI<br/>hide patient port from OS]
-	Interface -->|Native PATA or SATA in IDE mode| IDE[Direct IDE<br/>hide patient device from OS]
-	Interface -->|USB mass-storage| DUSB[Direct USB<br/>preferred USB direct path]
-	Interface -->|USB ATA bridge or conventional ATA drive| DUSBATA[Direct USB ATA<br/>never use for flash media]
-	Interface -->|OS-visible block device| AUTO[Passthrough Auto-Detect]
-	Interface -->|No usable direct or passthrough path| GDevice[Generic Source Device<br/>last-resort block-device path]
-	AHCI --> Purpose{Need filesystem-aware tool?}
-	IDE --> Purpose
-	DUSB --> Purpose
-	DUSBATA --> Purpose
-	AUTO --> Purpose
-	GDevice --> Purpose
-	Purpose -->|No, clone or image source| Clone[Normal recovery run]
-	Purpose -->|Yes, expose a controlled block device| Virtual[Virtual Disk Mode<br/>driver plus destination image]
-	Clone --> End[Save mapfile and validate destination]
-	Virtual --> End
-```
+OpenSuperClone features two main operating modes: [[Clone Mode]] and [[Virtual Disk Mode]]. In Clone Mode OpenSuperClone will act similar to ddrescue in that it will attempt to copy the source to the destination in a multi-phase process to achieve the best possible results on damaged or unstable drives. By default OpenSuperClone starts in Clone Mode. The correct operating mode, and choosing one of the correct [[Modes]] for drive connectivity highly depends on the recovery scenario.
 
 ### Getting Started
-To begin any recovery a new project file (logfile) needs to be created. To do so select the _File_ menu and _New Project_ and store the project file in a secure location. To begin a simple clone in <a href="https://github.com/ISpillMyDrink/OpenSuperClone/wiki/Modes#passthrough-auto-detect">Passthrough Mode</a> (selected by default) select _Drives_ and _Choose Source Drive_ and select the drive you want to recover data from. Now select _Drives_ and _Choose Destination_ to select the image file or drive you want to clone to making sure to select the appropriate drive. To run a clone with base settings select _Connect_ followed by _Start_ to begin the clone.
+
+Follow [[Getting Started]] for the complete first-recovery procedure. This page provides the interface and menu reference for that workflow.
 
 ### Interface
 
-<p align="center"><img src="./img/interface_buttons.png" alt="Size Limit CLI" width="738"></p>
+<p align="center"><img src="./img/interface_buttons.png" alt="OpenSuperClone main control buttons" width="738"></p>
 
 The left panel contains the main interface buttons for the program.
 - **Connect/Disconnect** - Connect or disconnect from the source drive. The drive must be connected for any operations to be performed.
 - **Start/Stop** - Start or stop the clone/virtual drive.
 - **SMART** - Request the SMART data from the source drive. The SMART values can subsequently be viewed in **Tools->Display SMART Results**.
-- **Analyze** - Analyses the source drive by reading over the drive in disinct zones to assess whether there is likely a weak/bad head or other common issues. The results can subsequently be viewed in **Tools->Display Analyze Results**.
+- **Analyze** - Analyzes the source drive by reading over the drive in distinct zones to assess whether there is likely a weak/bad head or other common issues. The results can subsequently be viewed in **Tools->Display Analyze Results**.
 - **Extended Analyze** - Same as **Analyze** but with more zones.
 - **Clone Mode** - Switch to Clone Mode. This is the default mode.
-- **Slow Driver** - Intended to help with the operating system hanging in Virtual Disk Mode. Whenether possible, this should be disabled.
+- **Slow Driver** - Intended to help when the operating system hangs in Virtual Disk Mode. It removes the kernel driver's poll sleep while waiting for the user-space loop, trading CPU time for lower response latency. Leave it disabled unless the hang is reproducible.
 - **Virtual Mode 1** - Switch to Virtual Disk Mode 1. This mode will use all available Phases (starting with Phase 4) when reading from the source.
 - **Virtual Mode 2** - Switch to Virtual Disk Mode 2. This mode will only use Phase 4 and will not perform any further processing of a chunk.
 - **Virtual Mode 3** - Switch to Virtual Disk Mode 3. This mode is the same as mode 2, but it will increase the read size (up to the cluster size) when it detects sequential reads.
 - **Virtual Mode 4** - Switch to Virtual Disk Mode 4. This mode only reads from the destination, and will not read any data from the source.
-- **Virtual Mode 5** - Switch to Virtual Disk Mode 5. This mode does not read any data and will instead return zeroed data.
+- **Virtual Mode 5** - Switch to Virtual Disk Mode 5. This mode reads neither source nor destination and returns immediately for missing data. The configured return policy determines whether the application receives an I/O error, zero-filled data, or the fill marker; none of these responses represents newly recovered data.
 - **Soft Reset** - Perform a soft reset of the source drive.
 - **Hard Reset** - Perform a hard reset of the source drive.
 - **Power On** - Power on the source drive if a relay board is connected.
 - **Power Off** - Power off the source drive if a relay board is connected.
 
-<p align="center"><img src="./img/interface_locations.png" alt="Size Limit CLI" width="738"></p>
+<p align="center"><img src="./img/interface_locations.png" alt="OpenSuperClone project, source, and destination fields" width="738"></p>
 
 The first 4 entries on the right panel contain information about the current log file, domain file, source drive, and destination drive.
-- **Project** - The current log OpenSuperClone log file.
+- **Project** - The current OpenSuperClone project/log file. It stores the recovery map and project state.
 - **Domain** - The current domain file.
 - **Destination** - The destination drive or image file to write to.
 - **Source** - The source drive to read from.
 
-<p align="center"><img src="./img/interface_status.png" alt="Size Limit CLI" width="738"></p>
+<p align="center"><img src="./img/interface_status.png" alt="OpenSuperClone recovery status fields" width="738"></p>
 
 The 4 rows below that contain information about the current status of the clone.
 - **Total LBA** - The total number of LBAs on the source drive.

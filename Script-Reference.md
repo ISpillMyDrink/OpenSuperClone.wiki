@@ -1,3 +1,5 @@
+# Script Reference
+
 _A language support extension for Visual Studio Code can be found at <a href="https://github.com/ISpillMyDrink/oscscript-vscode">OSCScript Language Support</a>._
 
 
@@ -23,7 +25,7 @@ SETI $a = 1
 SETi $a = 1
 ```
 
-💡 All numbers written in the script are assumed to be in decimal format, unless specified as hex by a proceeding `0x`. The exception is when setting the buffer all numbers are assumed to be in hex.
+💡 All numbers written in the script are assumed to be in decimal format, unless specified as hex by a preceding `0x`. The exception is when setting the buffer all numbers are assumed to be in hex.
 
 💡 Most if not all commands will accept variables in place of numbers or strings.
 
@@ -152,7 +154,7 @@ would be double word value `0x44332211`. This can be useful for extracting infor
 identify device results.
 
 ```Bash
-# Exctract byte 234 from the buffer
+# Extract byte 234 from the buffer
 seti $number = buffer 234
 
 # Extract double word from the buffer starting at byte 234
@@ -306,13 +308,11 @@ scsi10cmd 0x25 0 0 0 0 0 0 0 0 0
 
 #### `scsi12cmd`
 
-Perform a SCSI 12 command. Format is `scsi12cmd b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15`, where `b0`-`b15` are the actual bytes of the command.
+Perform a SCSI 12 command. Format is `scsi12cmd b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11`, where `b0`-`b11` are the actual bytes of the command.
 
-```Bash
-# Perform SCSI capacity 16 command
-direction from
-scsi16cmd 0x94 0x10 0 0 0 0 0 0 0 0 0 0 0 0x12 0 0
-```
+#### `scsi16cmd`
+
+Perform a SCSI 16 command. Format is `scsi16cmd b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15`, where `b0`-`b15` are the actual bytes of the command.
 
 #### `printsensebuffer`
 
@@ -409,7 +409,7 @@ seti $start_time = $time
 
 # Do some program stuff here that takes time
 gettime
-seti $elapsed_time = $time - start_time
+seti $elapsed_time = $time - $start_time
 echo "Time elapsed: " $elapsed_time
 ```
 
@@ -427,7 +427,7 @@ Available conditions are:
 `=`   Equal
 `!=` Not Equal
 `<=` Less than or equal
-`=>` Greater than or equal
+`>=` Greater than or equal
 
 💡 Note that only equal and not equal are allowed when comparing strings.
 
@@ -536,7 +536,7 @@ Marks the end of the `while` command.
 
 #### `break`
 
-Breaks out of the current `while` command. The is meant to be used with conditional statements, to be able to exit the loop without having to get all the way to the `done` command, or to exit when the condition is still true.
+Breaks out of the current `while` command. This is meant to be used with conditional statements, to exit the loop without having to get all the way to the `done` command, or to exit when the condition is still true.
 
 ```Bash
 # Count from 1 to 10
@@ -587,7 +587,7 @@ Read a part of a file to the scratchpad. The format and use is the same as the `
 
 #### `copyscratchpadtobuffer`
 
-Copies a part of the scatchpad to the buffer. The format is `copyscratchpadtobuffer scratchoffset bufferoffset size`, where scratchoffset is the starting offset of the scratchpad, bufferoffset is the starting offset of the buffer, and size is the number of bytes to copy.
+Copies a part of the scratchpad to the buffer. The format is `copyscratchpadtobuffer scratchoffset bufferoffset size`, where scratchoffset is the starting offset of the scratchpad, bufferoffset is the starting offset of the buffer, and size is the number of bytes to copy.
 
 ```Bash
 # Copy 512 bytes from scratchpad to buffer
@@ -664,7 +664,7 @@ echo "What would you like to do?"
 echo "1) Perform action 1"
 echo "2) Perform action 2"
 echo "3) Perform action 3"
-echo "Enter your choice:
+echo "Enter your choice:"
 userinput $choicestring
 
 # Extract the first number from the string
@@ -744,7 +744,7 @@ Loads a different script into memory. The format is `loadscript script`, where s
 
 #### `previousscript`
 
-Loads the previous script into memory, if there was one. This is designed for a menu driven system. When returning to the previous script, the previous script will start from the beginning. All current varaibles will be passed on to the previous script.
+Loads the previous script into memory, if there was one. This is designed for a menu driven system. When returning to the previous script, the previous script will start from the beginning. All current variables will be passed on to the previous script.
 
 #### `include`
 

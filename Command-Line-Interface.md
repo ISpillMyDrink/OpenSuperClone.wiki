@@ -1,8 +1,11 @@
-### Usage
-To run OpenSuperClone in CLI mode, use the following command:
+# Command Line Interface
 
-```$ sudo opensuperclone --tool```
+To run OpenSuperClone in interactive CLI mode, use the following command:
 
-This will run the program in interactive mode.
+```Bash
+$ sudo opensuperclone --tool
+```
 
-<p align="center"><img src="./img/interactive_cli_mode.png" alt="Size Limit CLI" width="300"></p>
+This will run the program in interactive mode. The exact options and available commands depend on the OpenSuperClone build.
+
+For command-line variables and OSCScript commands, see [[Script Reference]]. Scripts are selected from the OpenSuperClone script directory or by the path accepted by the current build; inspect the installed `oscscripts` directory for the scripts available on the host. The script can receive variables from the command line, and `variablecheck` can be used to distinguish values supplied by the caller from values created in the script.
